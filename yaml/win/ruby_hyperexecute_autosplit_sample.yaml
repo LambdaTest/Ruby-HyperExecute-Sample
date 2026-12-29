@@ -11,11 +11,15 @@ retryOnFailure: true
 maxRetries: 1
 concurrency: 2
 
+runtime:
+  language: ruby
+  version: "3.1.2"
+
 pre:
   - bundle config set --local deployment 'true'
   - bundle install
 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+cacheKey: 'win-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - /vendor
 

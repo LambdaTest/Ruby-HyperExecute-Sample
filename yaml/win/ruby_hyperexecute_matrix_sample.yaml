@@ -15,11 +15,15 @@ matrix:
   os: [win]
   files: ["spec/login_test.rb", "spec/todo_test.rb"]
 
+runtime:
+  language: ruby
+  version: "3.1.2"
+
 pre:
   - bundle config set --local deployment 'true'
   - bundle install
 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+cacheKey: 'win-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - /vendor
 
