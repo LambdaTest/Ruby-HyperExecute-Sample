@@ -11,10 +11,7 @@ parallelism: 1
 concurrency: 3
 
 matrix:
-  os: [mac, win, linux]
-
-env:
-   CONFIG_NAME: ${matrix.os}
+  os: [mac13, win, linux]
 
 cacheKey: '${matrix.os}-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
@@ -25,6 +22,7 @@ runtime:
   version: "3.1.2"
 
 pre:
+  - gem install bundler -v 2.2.32 --user-install --no-document
   - bundle config set --local deployment 'true'
   - bundle install
 
