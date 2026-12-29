@@ -1,6 +1,6 @@
 ---
 version: "0.1"
-runson: mac
+runson: mac13
 autosplit: true
 maxRetries: 1
 concurrency: 2
