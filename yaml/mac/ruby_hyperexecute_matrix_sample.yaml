@@ -12,7 +12,7 @@ concurrency: 2
 parallel: 1
 
 matrix:
-  os: [mac]
+  os: [mac13]
   files: ["spec/login_test.rb", "spec/todo_test.rb"]
 
 runtime:

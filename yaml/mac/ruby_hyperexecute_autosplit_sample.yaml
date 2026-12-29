@@ -4,7 +4,7 @@ globalTimeout: 90
 testSuiteTimeout: 90
 testSuiteStep: 90
 
-runson: mac
+runson: mac13
 
 runtime: 
   language: ruby
