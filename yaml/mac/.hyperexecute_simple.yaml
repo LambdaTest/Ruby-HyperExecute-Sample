@@ -9,9 +9,13 @@ testDiscovery:
   mode: remote
   command: grep -nri -E 'it ".*." do' spec/*.rb | awk '{print$1}' | sed 's/\(.*\):/\1 /'
 testRunnerCommand: bundle exec rspec "$test" --format html --out rspec_results.html
+runtime:
+  language: ruby
+  version: "3.1.2"
+
 pre:
   - bundle install --deployment
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+cacheKey: 'mac-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - /vendor
 report: true
