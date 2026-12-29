@@ -16,9 +16,13 @@ matrix:
 env:
    CONFIG_NAME: ${matrix.os}
 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+cacheKey: '${matrix.os}-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - /vendor
+
+runtime:
+  language: ruby
+  version: "3.1.2"
 
 pre:
   - bundle config set --local deployment 'true'
