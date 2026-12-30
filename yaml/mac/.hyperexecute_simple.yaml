@@ -14,6 +14,7 @@ runtime:
   version: "3.1.2"
 
 pre:
+  - gem install bundler -v 2.2.32 --user-install --no-document
   - bundle install --deployment
 cacheKey: 'mac-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
