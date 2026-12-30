@@ -5,15 +5,11 @@ describe "ToDo App Tests" do
     @test_url = "https://www.testmuai.com/selenium-playground/todo-app/"
   end
 
-  # The page attaches its handlers after load, so wait for the network to go quiet (max 15s).
+  # The page is server-rendered: clicks and typing done before React hydrates it are discarded.
   def open_app
     @driver.get(@test_url)
-    last = -1
-    15.times do
-      sleep 1
-      count = @driver.execute_script("return performance.getEntriesByType('resource').length")
-      break if count == last
-      last = count
+    Selenium::WebDriver::Wait.new(timeout: 30).until do
+      @driver.execute_script("return ['input[name=li1]', '#sampletodotext', '#addbutton'].every(s => Object.keys(document.querySelector(s) || {}).some(k => k.startsWith('__reactProps')))")
     end
   end
 
