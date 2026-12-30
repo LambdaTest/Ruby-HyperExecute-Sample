@@ -2,8 +2,9 @@ require 'yaml'
 require 'rspec'
 require 'selenium-webdriver'
 
-# The hybrid YAML can leave CONFIG_NAME unresolved, so fall back to the host OS
-CONFIG_NAME = %w[linux mac win].include?(ENV['CONFIG_NAME']) ? ENV['CONFIG_NAME'] : (Gem.win_platform? ? 'win' : RUBY_PLATFORM.include?('darwin') ? 'mac' : 'linux')
+# The hybrid YAML sets no CONFIG_NAME, so use the host OS only when it is unset. A wrong value fails loudly.
+CONFIG_NAME = ENV['CONFIG_NAME'].to_s.empty? ? (Gem.win_platform? ? 'win' : RUBY_PLATFORM.include?('darwin') ? 'mac' : 'linux') : ENV['CONFIG_NAME']
+raise "Unsupported CONFIG_NAME '#{CONFIG_NAME}', expected linux, mac or win" unless %w[linux mac win].include?(CONFIG_NAME)
 
 CONFIG = YAML.load(File.read(File.join(File.dirname(__FILE__), "../config/#{CONFIG_NAME}.config.yml")))
 CONFIG['user'] = ENV['LT_USERNAME'] || CONFIG['user']
