@@ -17,7 +17,8 @@ With TestMu AI (Formerly LambdaTest), you can run Ruby RSpec Selenium tests at s
 
 ### Prerequisites
 
-- Ruby (latest stable) and Bundler. Download the HyperExecute CLI for your OS from https://downloads.lambdatest.com/hyperexecute/
+- Ruby 3.1.x (the version the YAMLs use) and Bundler. On Ruby 3.4+ `selenium-webdriver` 4.9.0 also needs `gem "base64"`.
+- Download the HyperExecute CLI for your OS from https://downloads.lambdatest.com/hyperexecute/
 - A TestMu AI (Formerly LambdaTest) account with your username and access key
 
 ### Setup

@@ -12,14 +12,19 @@ concurrency: 2
 parallel: 1
 
 matrix:
-  os: [mac]
+  os: [mac13]
   files: ["spec/login_test.rb", "spec/todo_test.rb"]
 
+runtime:
+  language: ruby
+  version: "3.1.2"
+
 pre:
+  - gem install bundler -v 2.2.32 --user-install --no-document
   - bundle config set --local deployment 'true'
   - bundle install
 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+cacheKey: 'mac-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - /vendor
 

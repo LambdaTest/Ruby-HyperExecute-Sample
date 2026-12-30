@@ -2,11 +2,19 @@ require_relative '../scripts/lambdatest.rb'
 
 describe "ToDo App Tests" do
   before(:each) do
-    @test_url = "https://lambdatest.github.io/sample-todo-app/"
+    @test_url = "https://www.testmuai.com/selenium-playground/todo-app/"
+  end
+
+  # The page is server-rendered: clicks and typing done before React hydrates it are discarded.
+  def open_app
+    @driver.get(@test_url)
+    Selenium::WebDriver::Wait.new(timeout: 30).until do
+      @driver.execute_script("return ['input[name=li1]', '#sampletodotext', '#addbutton'].every(s => Object.keys(document.querySelector(s) || {}).some(k => k.startsWith('__reactProps')))")
+    end
   end
 
   it "should check off todo items" do
-    @driver.get(@test_url)
+    open_app
     
     # Wait for first item to be displayed
     @wait.until { @driver.find_element(:name, 'li1').displayed? }
@@ -34,7 +42,7 @@ describe "ToDo App Tests" do
   end
 
   it "should add a new todo item" do
-    @driver.get(@test_url)
+    open_app
     
     # Wait for first item to be displayed
     @wait.until { @driver.find_element(:name, 'li1').displayed? }
@@ -52,17 +60,17 @@ describe "ToDo App Tests" do
 
     # Verify the new item appears in the list
     @wait.until do
-      items = @driver.find_elements(:css, "ul.list-unstyled li span")
+      items = @driver.find_elements(:css, "li.todo-item span")
       items.any? { |item| item.text.strip == new_item_text }
     end
     
-    last_item = @driver.find_element(:css, "[class*='list-unstyled'] li:nth-child(6) span")
+    last_item = @driver.find_element(:xpath, "//input[@name='li6']/following-sibling::span")
     expect(last_item.text.strip).to eq(new_item_text)
     puts "Verified '#{new_item_text}' appears in the list"
   end
 
   it "should complete multiple todos and add new item" do
-    @driver.get(@test_url)
+    open_app
     
     # Wait for first item to be displayed
     @wait.until { @driver.find_element(:name, 'li1').displayed? }
@@ -89,11 +97,11 @@ describe "ToDo App Tests" do
 
     # Verify the new item appears
     @wait.until do
-      items = @driver.find_elements(:css, "ul.list-unstyled li span")
+      items = @driver.find_elements(:css, "li.todo-item span")
       items.any? { |item| item.text.strip == new_item_text }
     end
     
-    last_item = @driver.find_element(:css, "[class*='list-unstyled'] li:nth-child(6) span")
+    last_item = @driver.find_element(:xpath, "//input[@name='li6']/following-sibling::span")
     expect(last_item.text.strip).to eq(new_item_text)
     puts "Verified '#{new_item_text}' appears in the list"
 
